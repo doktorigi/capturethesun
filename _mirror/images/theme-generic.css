@@ -1,0 +1,172 @@
+/* New Solar Living CSS File pruned from original file January 2009 by Mike Bonte */
+
+/* Page Layout */
+BODY { 
+	background: white url('bg.png'); background-repeat: repeat-y;
+	background-color: #CDCDCD; margin: 0; padding: 0;
+	font-family: Verdana, Arial, Helvetica, sans-serif; color:#000000; font-size: 8pt; text-align: left;
+	}
+
+/* #header		{ background-color: #FFFFFF; padding: 0; width: 940px; height: 80px; margin: 0; } */
+
+#header		{  position: absolute; z-index: 2; padding: 0; width: 950px; height: 115px; margin: 0; }
+
+#menu		{ width: 133px; position: absolute; left: 7px; top: 130px; margin: 0; padding: 0;
+			color: #ffffff; font-size: 7.5pt; font-weight: bold; }
+
+#content	{ background: none; position: absolute; left: 180px; top: 130px; width: 740px; margin: 0;
+			padding: 0; border: 0px none; }
+#footer 	{ margin: 50px 0px 0 0px; text-align: center; border-top: 2px solid #CDCDCD; color: #777777; } 
+
+#addthis	{ margin: 5px 0 0 0; font-size: 7pt; }
+
+
+/* Basic Text Formatting */
+P			{ margin: 1em 0 1em 0; }
+.center		{ text-align: center; }
+.nomargin	{ margin: 0; }
+STRONG		{ font-weight: bold; }
+EM			{ font-style: italic; }
+SMALL		{ font-size: 7pt; }
+SPAN.uline	{ text-decoration: underline; }
+SPAN.strike	{ text-decoration: line-through; }
+SPAN.red	{ color: #F00; }
+
+H1			{ font-weight: bold; font-size: 12pt; text-align: left; margin: 0 0 .5em 0; }
+H2 			{ font-weight: bold; font-size: 10pt; text-align: left; margin: 1.5em 0 1em 0; }
+H3			{ font-weight: bold; font-size: 8pt; text-align: left; margin: 1.5em 0 1em 0; }
+
+a			{ color: #000080; }
+a:link 		{ }
+a:visited 	{ }
+a:active 	{ }
+a:hover 	{ color: #FFFFFF; background: #FF7F00; }
+
+a.nochange	{ background: none; }
+
+
+/* Special Hyperlinks */
+a.nodecoration	{ text-decoration: none; }
+
+a.nochange			{ color: #000000; }
+a.nochange:link 	{ }
+a.nochange:visited 	{ }
+a.nochange:active 	{ }
+a.nochange:hover 	{ color: #000000; background: none; }
+
+
+/* Other Object Defaults */
+TABLE			{ width: 100%; border-collapse: collapse; margin: 0 0 2em 0; }
+TD				{ border: none; margin: 0px; padding: 5px; }
+TH				{ font-weight: bold; }
+DIV				{ width: 100%; }
+HR				{ background-color: #cdcdcd; border: 0; height: 2px;  margin: 2em 0 2em 0; }
+LI				{ margin: 0 0 .5em 0em; }
+UL				{ margin: 0 0 1em 0; list-style-type: disc; }
+INPUT			{ }
+
+.hide			{ display: none; }
+
+
+
+/* Navigation Menu */
+DIV.navmenuhead		{ padding: 5px; width: 100%; }
+DIV.navmenu			{ padding: 3px; width: 100%; border: none; background: none; }
+DIV.navmenuover		{ padding: 3px; width: 100%; border: none; background-color: #A15101; cursor: pointer; }
+
+a.navmenu  			{ color: #ffffff; text-decoration: none; }
+a.navmenu:link		{ }
+a.navmenu:visited	{ }
+a.navmenu:active 	{ }
+a.navmenu:hover		{ background: #A15101; }
+
+
+/* Table Formatting */
+/* TD.frontpage	{ text-align: center; padding: 20px; font-size: 11pt; font-weight: bold; } */
+TD.frontpage	{ text-align: center; padding: 15px 20px 15px 20px; font-size: 10pt; }
+TD.frontpagesm	{ text-align: center; padding: 7px 10px 7px 10px; font-size: 9pt; }
+TD.frontpageicon{ width: 14.2%; text-align: center; padding: 0; font-size: 7pt; }
+
+TABLE.content	{ margin: 1.5em auto 1.5em auto; border: 1px solid #000000; text-align: center; }
+TH.content		{ color: #FFFFFF; background: #FF7F00; padding: 8px; }
+TH.smallcontent	{ color: #FFFFFF; background: #FF7F00; padding: 3px; }
+TH.content25	{ width: 25%; color: #FFFFFF; background: #FF7F00; padding: 8px; }
+TH.content65	{ width: 65%; color: #FFFFFF; background: #FF7F00; padding: 8px; }
+
+
+TD.label		{ padding: 3px; width: 20%; font-size: 7pt; text-align: right; vertical-align: top; font-weight: bold; border: 0; }
+TD.field 		{ padding: 3px; width: 80%; font-size: 8pt; text-align: left; border: 0 }
+TD.fieldodd		{ background: #ffffff; padding: 5px; }
+TD.fieldeven	{ background: #DEDEDE; padding: 5px; }
+TD.gallery		{ width: 33%; padding: 10px 10px 30px 10px; text-align: center; vertical-align: top; }
+
+TR.odd			{ background: #FFFFFF; }
+TR.even			{ background: #DEDEDE; }
+
+
+
+/* Image Processing */
+IMG					{ border: 1px solid #000000;}
+IMG.left			{ float: left; margin: 1em; }
+IMG.right			{ float: right; margin: 1em; }
+IMG.icon16left	{ border: 0; float: left; margin: 0 5px 0 0; }
+
+IMG.noborder		{ border: none; }
+IMG.leftnoborder	{ float: left; margin: 0 1em 0 0; border: none; }
+IMG.rightnoborder	{ float: right; margin: 0 0 0 1em; border: none; }
+
+IMG.gallerythumb	{ margin: 0 0 .5em 0; }
+
+IMG.icon70			{ max-width: 70px; max-height: 70px; }
+
+
+/* Special Objects */
+DIV.gsenet			{ width: 45%; margin-top: 3em; margin-left: auto; margin-right: auto; border: none; }
+DIV.headerlogo		{ position: absolute; left: 0px; top: 0px; }
+DIV.headerquote		{ position: absolute; left: 520px; top: 0px; width: 400px; padding: 10px 10px 0 0; 
+					font-family: "Times New Roman"; color: #777777; font-size: 11pt; text-align: right; }
+					
+					
+
+/* ========================  PARTS CATALOG BELOW ===================================== */
+
+
+/* DATABASE GRIDS */
+/* Generic Formatting */
+TABLE.list		{ width: 100%; margin: 0; }
+TABLE.detail	{ width: 100%; margin: 0; }
+TH.listgroup	{ font-size: 10pt; padding: 4px 5px 4px 5px; background-color: #DEDEDE; }
+TH.results		{ text-align: left; padding: 2px; background-color: #DEDEDE; color: #000000; font-size: 8pt; }
+				
+
+/* Parts Catalog Formatting */
+
+DIV.resultshead1	{ color: #000000; font-size: 10pt; font-weight: bold;
+					padding: 4px; margin: 0 0 10px 0; background-color: #DEDEDE; border: 1px solid #cccccc; }
+
+DIV.results			{ margin: 0; padding: 10px 0 10px 0;
+					border-bottom: none; border-top: solid 2px #DEDEDE; 
+					border-left: none; border-right: none; }
+					
+DIV.resultsgroup	{ margin: 0; padding: 10px 0 10px 0; border: none; }
+
+
+
+.listpartname		{ font-weight: bold; padding: 5px; }
+.listparticon		{ padding: 0; width: 20%; text-align: center; vertical-align: middle; }
+.listdetails		{ padding: 0 5px 0 5px; width: 80%; margin: 0; vertical-align: top; }
+.detailparticon		{ padding: 0 0 10px 0; width: 20%; text-align: center; vertical-align: top; }
+.detaildetails		{ padding: 5px; width: 80%; margin: 0; vertical-align: top; }
+.detailother		{ padding: 5px 0 0 27px; margin: 0; vertical-align: top; }
+.partsimages		{ text-align: center; font-size: 7pt; margin: 0; vertical-align: top; padding: 5px 0 0 0; }
+.categoryimages		{ text-align: center; font-size: 8pt; margin: 0; vertical-align: top; padding: 15px 10px 15px 10px;
+						border-bottom: 2px solid #DEDEDE; }
+
+TR.packagecontents		{ background-color: #FFFFFF; font-size: 7pt; }
+TR.packagecontents:hover	{ background-color: #DEDEDE; font-size: 7pt; }
+
+/* Status Bar Formatting */
+#statusbar		{ margin-top: 2em; background-color: #efefef; border: solid 1px #cccccc; }
+TD.statuscell	{ font-size: 7pt; font-weight: bold; padding: 5px;}
+INPUT.status	{ font-size: 7pt; width: 80px; margin: 0 .5em 0 .5em; }
+SELECT.status	{ font-size: 8pt; margin: 0 .5em 0 .5em; }
