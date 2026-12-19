@@ -43,6 +43,7 @@ STATIC_MAP = {"/about/servicearea.asp": "/about/service-area/", "/about/services
 ARTICLES, CATS, PARTS = {}, {}, set()   # old ids -> new slugs, filled before any link is rewritten
 PAGES = []                   # (url, title) of everything written, for sitemap.xml
 REDIRECTS = {}               # old url -> new url
+CASE = {}                    # lower-cased asset url -> url as the file is really named
 
 # ---------------------------------------------------------------- helpers
 esc = lambda s: html.escape(html.unescape(s), quote=True)
@@ -51,6 +52,11 @@ text = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 PDF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
+
+
+def real(u):
+    """The old IIS server ignored case in URLs; static hosts do not."""
+    return CASE.get(u.lower(), u)
 
 
 def read(rel):
@@ -497,6 +503,7 @@ def money(m):
 def catalog():
     idx = body(read("components/index.html"))
     cats = re.findall(r"srchsub=(\w+)&amp;filter=[^\"]+\"><img alt='' class='noborder icon70' src=\"([^\"]+)\"><br>\s*(.*?)</a>", idx, flags=re.S)
+    cats = [(code, real(icon), name) for code, icon, name in cats]
     for code, icon, name in cats:
         CATS[code] = slug(name)
     crumb0 = ("Components", "/components/")
@@ -521,7 +528,7 @@ def catalog():
             unit = re.search(r"\$\s*[\d,]+\.\d\d\s*/\s*([^<\r\n]+)", blk)
             unit = unit.group(1).strip() if unit else "Each"
             ico = re.search(r"<img[^>]*src='([^']+)'", blk)
-            ico = ico.group(1) if ico else icon
+            ico = real(ico.group(1)) if ico else icon
             name = text(name.group(1))
             purl = f"/components/p/{slug(m.group(1) + '-' + m.group(2))}/"
             badge = '<span class="badge">Special order</span>' if special else ""
@@ -747,6 +754,8 @@ def assets():
                 continue
             src = os.path.join(dp, fn)
             dst = os.path.join(OUT, os.path.relpath(src, MIR))
+            url = "/" + os.path.relpath(src, MIR).replace(os.sep, "/")
+            CASE[url.lower()] = url
             if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(src):
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 shutil.copyfile(src, dst)
@@ -758,11 +767,13 @@ def assets():
 def check():
     """Every internal link and image in the built site must resolve to a file."""
     bad = set()
+    files = {"/" + os.path.relpath(os.path.join(dp, fn), OUT).replace(os.sep, "/")      # exact case, even on Windows
+             for dp, _, fs in os.walk(OUT) for fn in fs}
     for f in glob.glob("**/*.html", root_dir=OUT, recursive=True):
         t = open(os.path.join(OUT, f), encoding="utf-8").read()
         for u in set(re.findall(r'(?:href|src)="(/[^"#?]*)', t)):
-            p = os.path.join(OUT, up.unquote(u).lstrip("/"))
-            if not (os.path.isfile(p) or os.path.isfile(os.path.join(p, "index.html"))):
+            p = up.unquote(u)
+            if p not in files and p.rstrip("/") + "/index.html" not in files:
                 bad.add((u, f))
     for u, f in sorted(bad)[:40]:
         print("  BROKEN", u, "in", f)
